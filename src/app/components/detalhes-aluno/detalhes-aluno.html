@@ -1,0 +1,19 @@
+<div class="container">
+  <h1>Detalhes do Aluno</h1>
+
+  <div *ngIf="aluno">
+    <p><strong>RA:</strong> {{ aluno.ra }}</p>
+    <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+    <p><strong>Quantidade de Disciplinas:</strong> {{ aluno.disciplinas.length }}</p>
+
+    <h2>Disciplinas</h2>
+    <ul>
+      <li *ngFor="let disciplina of aluno.disciplinas">
+        {{ disciplina.nome }}
+      </li>
+    </ul>
+
+    <button (click)="verDisciplinas(aluno.ra)">Ver todas as disciplinas</button>
+    <button (click)="voltar()">Voltar</button>
+  </div>
+</div>

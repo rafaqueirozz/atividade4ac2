@@ -1,0 +1,38 @@
+<div class="container">
+  <h1>Editar Aluno</h1>
+
+  <div *ngIf="aluno">
+    <div class="campo">
+      <label>RA:</label>
+      <input type="text" [(ngModel)]="aluno.ra" disabled />
+    </div>
+
+    <div class="campo">
+      <label>Nome:</label>
+      <input type="text" [(ngModel)]="aluno.nome" />
+    </div>
+
+    <h2>Disciplinas</h2>
+    <div *ngFor="let disciplina of aluno.disciplinas" class="disciplina">
+      <div class="campo">
+        <label>Código:</label>
+        <input type="text" [(ngModel)]="disciplina.codigo" />
+      </div>
+      <div class="campo">
+        <label>Nome:</label>
+        <input type="text" [(ngModel)]="disciplina.nome" />
+      </div>
+      <div class="campo">
+        <label>Professor:</label>
+        <input type="text" [(ngModel)]="disciplina.professor" />
+      </div>
+    </div>
+
+    <div *ngIf="mensagem" [class]="erro ? 'erro' : 'sucesso'">
+      {{ mensagem }}
+    </div>
+
+    <button (click)="salvar()">Salvar</button>
+    <button (click)="voltar()">Voltar</button>
+  </div>
+</div>
